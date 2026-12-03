@@ -18,6 +18,9 @@ export function decode(tokens: Data.Token[]): DataEvent {
         case Data.Event.Chat:
             let chat: Data.ChatData = { action: tokens[2] as Action };
             return { time, event, data: chat };
+        case Data.Event.AgenticBrowser:
+            let agenticBrowser: Data.AgenticBrowserData = { signal: tokens[2] as Data.AgenticBrowserSignal };
+            return { time, event, data: agenticBrowser };
         case Data.Event.Upgrade:
             let upgrade: Data.UpgradeData = { key: tokens[2] as string };
             return { time, event, data: upgrade };
